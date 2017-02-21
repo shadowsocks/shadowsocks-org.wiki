@@ -1,6 +1,8 @@
 
 ### AEAD Ciphers
 
+[AEAD](https://en.wikipedia.org/wiki/Authenticated_encryption) ciphers simultaneously provides confidentiality, integrity, and authenticity. They offer excellent performance and power efficiency on modern hardware. As a result, users are recommended to use AEAD ciphers whenever possible.
+
 <table>
   <tr><th>Name</th><th>Key Size</th><th>Nonce Size</th><th>Tag Size</th></tr>
   <tr><td>xchacha20-ietf-poly1305</td><td>32</td><td>24</td><td>16</td></tr>
@@ -13,7 +15,10 @@
 
 ### Stream Ciphers
 
-The following stream ciphers still work and provide reasonable safety margin. However, users should use the above recommended AEAD ciphers if possible.
+[Stream ciphers](https://en.wikipedia.org/wiki/Stream_cipher) offer only confidentiality. Data integrity and authenticity is not guaranteed.
+
+The following stream ciphers still work and provide reasonable security margin. However, users should use AEAD ciphers if possible.
+
 
 <table>
   <tr><th>Name</th><th>Key Size</th><th>IV Length</th></tr>
@@ -30,9 +35,9 @@ The following stream ciphers still work and provide reasonable safety margin. Ho
 </table>
 
 
-### Deprecated
 
-The following stream ciphers are vulnerable to various attacks. Please DO NOT use them. Implementors are advised to remove them as soon as possible.
+
+The following stream ciphers have inherent weaknesses. **DO NOT USE**. Implementors are advised to remove them as soon as possible.
 
 <table>
   <tr><th>Name</th><th>Key Size</th><th>IV Length</th></tr>
