@@ -6,7 +6,7 @@ AEAD_encrypt is a function that takes a secret key, a non-secret nonce, a messag
 
     AEAD_encrypt(key, nonce, message) => (ciphertext, tag)
 
-Nonce must be unique for a 
+Nonce must be unique for a given key in each invocation. 
 
 AEAD_decrypt is a function that takes a secret key, non-secret nonce, ciphertext, authentication tag, and produces original message.
 
@@ -20,21 +20,10 @@ The way Shadowsocks using AEAD ciphers is specified in [SIP004] and amended in [
 
 
 
-[AEAD]: https://en.wikipedia.org/wiki/Authenticated_encryption
-[SIP004]: https://github.com/shadowsocks/shadowsocks-org/issues/30
-[SIP007]: https://github.com/shadowsocks/shadowsocks-org/issues/42
-[@Mygod]: https://github.com/Mygod
-[@madeye]: https://github.com/madeye
-[@wongsyrone]: https://github.com/wongsyrone
-[@breakwa11]: https://github.com/breakwa11
-[@riobard]: https://github.com/riobard
-[@Noisyfox]: https://github.com/noisyfox
-
 
 
 ## Key Derivation
 
-[HKDF_SHA1]: https://tools.ietf.org/html/rfc5869
 
 [HKDF_SHA1] is a function that takes a secret key, a non-secret salt, an info string, and produces a subkey that is cryptographically strong even if the input secret key is weak.
 
@@ -72,3 +61,19 @@ An AEAD encrypted UDP packet has the following structure
 ```
 
 The salt is used to derive the per-session subkey. Each UDP packet is encrypted/decrypted independently, using the derived subkey and a nonce with all zero bytes.
+
+
+
+
+
+
+[AEAD]: https://en.wikipedia.org/wiki/Authenticated_encryption
+[SIP004]: https://github.com/shadowsocks/shadowsocks-org/issues/30
+[SIP007]: https://github.com/shadowsocks/shadowsocks-org/issues/42
+[@Mygod]: https://github.com/Mygod
+[@madeye]: https://github.com/madeye
+[@wongsyrone]: https://github.com/wongsyrone
+[@breakwa11]: https://github.com/breakwa11
+[@riobard]: https://github.com/riobard
+[@Noisyfox]: https://github.com/noisyfox
+[HKDF_SHA1]: https://tools.ietf.org/html/rfc5869
