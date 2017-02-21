@@ -31,17 +31,17 @@ We derive a per-session subkey from a pre-shared master key using HKDF_SHA1. Sal
 ## Authenticated Encryption/Decryption
 
 
-AE_encrypt is a function that takes a secret key, a non-secret nonce, a message, and produces ciphertext and authentication tag
+AE_encrypt is a function that takes a secret key, a non-secret nonce, a message, and produces ciphertext and authentication tag. Nonce must be unique for a given key in each invocation. 
 
     AE_encrypt(key, nonce, message) => (ciphertext, tag)
 
-Nonce must be unique for a given key in each invocation. 
 
-AE_decrypt is a function that takes a secret key, non-secret nonce, ciphertext, authentication tag, and produces original message.
+
+AE_decrypt is a function that takes a secret key, non-secret nonce, ciphertext, authentication tag, and produces original message. If any of the input is tampered with, decryption will fail.
 
     AE_decrypt(key, nonce, ciphertext, tag) => message
 
-If any of the input is tampered with, decryption will fail.
+
 
 
 
