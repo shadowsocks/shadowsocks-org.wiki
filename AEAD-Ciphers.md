@@ -1,5 +1,13 @@
-[AEAD] stands for Authenticated Encryption with Associated Data. Currently we do not use any Associated Data, so effectively we are only using Authenticated Encryption. 
+[AEAD] stands for Authenticated Encryption with Associated Data. Currently we do not use any Associated Data, so effectively we are only using Authenticated Encryption. AEAD ciphers simultaneously provides confidentiality, integrity, and authenticity. They offer excellent performance and power efficiency on modern hardware. Users are recommended to use the following AEAD ciphers whenever possible.
 
+<table>
+  <tr><th>Name</th><th>Key Size</th><th>Nonce Size</th><th>Tag Size</th></tr>
+  <tr><td>xchacha20-ietf-poly1305</td><td>32</td><td>24</td><td>16</td></tr>
+  <tr><td>chacha20-ietf-poly1305</td><td>32</td><td>12</td><td>16</td></tr>
+  <tr><td>aes-256-gcm</td><td>32</td><td>12</td><td>16</td></tr>
+  <tr><td>aes-192-gcm</td><td>24</td><td>12</td><td>16</td></tr>
+  <tr><td>aes-128-gcm</td><td>16</td><td>12</td><td>16</td></tr>
+</table>
 
 The way Shadowsocks using AEAD ciphers is specified in [SIP004] and amended in [SIP007]. [SIP004] was proposed by [@Mygod] with design inspirations from [@breakwa11] and [@Noisyfox]. [SIP007] was proposed by [@riobard] with input from [@madeye], [@Mygod], [@wongsyrone], and many others.
 
@@ -18,18 +26,18 @@ The info string binds the generated subkey to a specific application context. In
 We derive a per-session subkey from a pre-shared master key using HKDF_SHA1. Salt must be unique through the entire life of the pre-shared master key.
 
 
-## Encryption/Decryption
+## Authenticated Encryption/Decryption
 
 
-AEAD_encrypt is a function that takes a secret key, a non-secret nonce, a message, and produces ciphertext and authentication tag
+AE_encrypt is a function that takes a secret key, a non-secret nonce, a message, and produces ciphertext and authentication tag
 
-    AEAD_encrypt(key, nonce, message) => (ciphertext, tag)
+    AE_encrypt(key, nonce, message) => (ciphertext, tag)
 
 Nonce must be unique for a given key in each invocation. 
 
-AEAD_decrypt is a function that takes a secret key, non-secret nonce, ciphertext, authentication tag, and produces original message.
+AE_decrypt is a function that takes a secret key, non-secret nonce, ciphertext, authentication tag, and produces original message.
 
-    AEAD_decrypt(key, nonce, ciphertext, tag) => message
+    AE_decrypt(key, nonce, ciphertext, tag) => message
 
 If any of the input is tampered with, decryption will fail.
 
