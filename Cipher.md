@@ -1,5 +1,5 @@
 
-## AEAD Ciphers
+### AEAD Ciphers
 
 <table>
   <tr><th>Name</th><th>Key Size</th><th>Nonce Size</th><th>Tag Size</th></tr>
@@ -11,7 +11,7 @@
 </table>
 
 
-## Stream Ciphers
+### Stream Ciphers
 
 The following stream ciphers still work and provide reasonable safety margin. However, users should use the above recommended AEAD ciphers if possible.
 
@@ -30,7 +30,7 @@ The following stream ciphers still work and provide reasonable safety margin. Ho
 </table>
 
 
-## Deprecated
+### Deprecated
 
 The following stream ciphers are vulnerable to various attacks. Please DO NOT use them. Implementors are advised to remove them as soon as possible.
 
