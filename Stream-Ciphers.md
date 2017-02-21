@@ -38,7 +38,7 @@ Stream_encrypt is a function that takes a secret key, an initialization vector, 
 
     Stream_encrypt(key, IV, message) => ciphertext
 
-Stream_decrypt is a function that takes a secret key, an initializaiton vector, a ciphertext, and produces the original message
+Stream_decrypt is a function that takes a secret key, an initializaiton vector, a ciphertext, and produces the original message.
 
     Stream_decrypt(key, IV, ciphertext) => message
 
@@ -48,7 +48,7 @@ Stream_decrypt is a function that takes a secret key, an initializaiton vector, 
 
 A stream cipher encrypted TCP stream starts with a randomly generated initializaiton vector, followed by encrypted payload data.
 
-    [iv][encrypted payload]
+    [IV][encrypted payload]
 
 
 
@@ -56,7 +56,7 @@ A stream cipher encrypted TCP stream starts with a randomly generated initializa
 
 A stream cipher encrypted UDP packet has the following structure
 
-    [iv][encrypted payload]
+    [IV][encrypted payload]
 
  Each UDP packet is encrypted/decrypted independently with a randomly generated initialization vector.
 
