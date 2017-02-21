@@ -1,0 +1,1 @@
+Shadowsocks is a split proxy protocol loosely based on SOCKS5. 
