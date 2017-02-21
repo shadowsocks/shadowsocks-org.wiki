@@ -1,4 +1,4 @@
-Shadowsocks is a secure split proxy loosely based on SOCKS5.
+Shadowsocks is a secure split proxy loosely based on [SOCKS5](https://tools.ietf.org/html/rfc1928).
 
 
     client <---> ss-local <--[encrypted]--> ss-remote <---> target
@@ -10,7 +10,7 @@ The Shadowsocks local component (ss-local) acts like a traditional SOCKS5 server
 
 ### Addressing
 
-Addresses used in Shadowsocks follow the SOCKS5 address format:
+Addresses used in Shadowsocks follow the [SOCKS5 address format](https://tools.ietf.org/html/rfc1928#section-5):
 
     [1-byte type][variable-length host][2-byte port]
 
