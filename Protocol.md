@@ -1,52 +1,42 @@
-Shadowsocks is a split proxy protocol loosely based on SOCKS5. 
-
-Below is the structure of a Shadowsocks request (sent from client-side), which is identical for both TCP and UDP connections before encrypted (or after decrypted).
+Shadowsocks is a secure split proxy protocol loosely based on SOCKS5.
 
 ```
-+--------------+---------------------+------------------+----------+
-| Address Type | Destination Address | Destination Port |   Data   |
-+--------------+---------------------+------------------+----------+
-|      1       |       Variable      |         2        | Variable |
-+--------------+---------------------+------------------+----------+
+client <---> SS local <--[encrypted]--> SS remote <---> target server
 ```
 
-Possible values of address type are 1 (IPv4), 4 (IPv6), 3 (hostname). For IPv4 address, it's packed as a 32-bit (4-byte) big-endian integer. For IPv6 address, a compact representation (16-byte array) is used. For hostname, the first byte of destination address indicates the length, which limits the length of hostname to 255. The destination port is also a big-endian integer.
-
-The request is encrypted using the specified cipher with a random IV and the pre-shared key, it then becomes so-called payload.
+The Shadowsocks local component acts like a traditional SOCKS5 server and provides proxy service to clients. It encrypts and forwards data streams and packets to the Shadowsocks remote component, which decrypts and forwards to the target server.
 
 
-### TCP
+
+### Addressing
+
+Addresses used in Shadowsocks are based on SOCKS5 address format:
+
+    [1-byte type][variable-length host][2-byte port]
+
+The following address types are defined:
+
+- 0x01: host is a 4-byte IPv4 address.
+- 0x03: Domain name, host is a variable length string, starting with a 1-byte length, followed by up 
+        to 255-byte domain name.
+- 0x04: host is 16-byte IPv6 address
+
+The port number is a 2-byte big-endian unsigned integer.
 
 
-The first packet of a shadowsocks TCP connection sent either from server-side or client-side must contains the randomly generated IV that used for the encryption.
 
-```
-+-------+----------+
-|  IV   | Payload  |
-+-------+----------+
-| Fixed | Variable |
-+-------+----------+
-```
 
-Once this packet is received, payload is decrypted using the specified cipher with the IV in the packet and the pre-shared key. For the server-side, the data is then forwarded to the destination. For client-side, the data is forwarded to the application. And this shadowsocks TCP relay goes into stream stage, in which the data is being encrypted with the same IV and transmitted directly without IV prepended.
+### TCP 
 
-```
-+----------+
-| Payload  |
-+----------+
-| Variable |
-+----------+
-```
+The Shadowsocks local component initiates a TCP connection to the remote component by sending an encrypted data stream starting with the target address followed by payload data. The exact encryption scheme differs depending on the cipher used.
+
+    [target address][payload]
+
+The Shadowsocks remote component receives the encrypted data stream, decrypts and parses the leading target address. It then establishes a TCP connection to the target server and forwards payload data to it. The Shadowsocks remote component receives reply from the target server, encrypts and forwards it back to the Shadowsocks local component, until the local component disconnects.
+
+
 
 
 ### UDP
 
 When the client-side receives a UDP request from other applications, RSV and FRAG are dropped and a shadowsocks UDP request is made out from it. A random IV is always generated and used for the encryption of shadowsocks UDP request and response. Therefore, all UDP requests and responses have the same structure, no matter whether it's the first packet or not.
-
-```
-+-------+----------+
-|  IV   | Payload  |
-+-------+----------+
-| Fixed | Variable |
-+-------+----------+
-```
