@@ -1,4 +1,4 @@
-[AEAD] stands for Authenticated Encryption with Associated Data. Currently we do not use any Associated Data, so effectively we are only using Authenticated Encryption. AEAD ciphers simultaneously provides confidentiality, integrity, and authenticity. They offer excellent performance and power efficiency on modern hardware. Users are recommended to use the following AEAD ciphers whenever possible.
+[AEAD] stands for Authenticated Encryption with Associated Data. Currently we do not have any Associated Data, so effectively we are using Authenticated Encryption only. AEAD ciphers simultaneously provide confidentiality, integrity, and authenticity. They offer excellent performance and power efficiency on modern hardware. Users are recommended to use the following AEAD ciphers whenever possible.
 
 <table>
   <tr><th>Name</th><th>Key Size</th><th>Nonce Size</th><th>Tag Size</th></tr>
@@ -8,6 +8,8 @@
   <tr><td>aes-192-gcm</td><td>24</td><td>12</td><td>16</td></tr>
   <tr><td>aes-128-gcm</td><td>16</td><td>12</td><td>16</td></tr>
 </table>
+
+
 
 The way Shadowsocks using AEAD ciphers is specified in [SIP004] and amended in [SIP007]. [SIP004] was proposed by [@Mygod] with design inspirations from [@breakwa11] and [@Noisyfox]. [SIP007] was proposed by [@riobard] with input from [@madeye], [@Mygod], [@wongsyrone], and many others.
 
