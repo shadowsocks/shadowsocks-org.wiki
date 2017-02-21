@@ -1,116 +1,74 @@
-This is [SIP004](https://github.com/shadowsocks/shadowsocks-org/issues/30)
-proposed by @Mygod, the design of TCP chunk is from @breakwa11 and @Noisyfox.
-This first version of this document is written by @wongsyrone.
+## Introduction
 
-SIP004 aims to ensure IND-CCA2 for shadowsocks protocol by using well known
-AEADs. Currently, the following AEAD ciphers are supported by shadowsocks:
+[AEAD] stands for Authenticated Encryption with Associated Data. Currently we do not use any Associated Data, so effectively we are only using Authenticated Encryption. 
 
-* AES-128-GCM
-* AES-192-GCM
-* AES-256-GCM
-* ChaCha20-IETF-Poly1305
-* XChaCha20-IETF-Poly1305
+AEAD_encrypt is a function that takes a secret key, a non-secret nonce, a message, and produces ciphertext and authentication tag
 
-## TCP Protocol
+    AEAD_encrypt(key, nonce, message) => (ciphertext, tag)
 
-TCP stream is organized into chunks. Each chunk is encrypted and authenticated with AEAD.
+Nonce must be unique for a 
 
-Part 1: The first chunk should only contain the header of shadowsocks protocol.
+AEAD_decrypt is a function that takes a secret key, non-secret nonce, ciphertext, authentication tag, and produces original message.
 
-```
-TCP request (before encryption)
-+------+---------------------+------------------+
-| ATYP | Destination Address | Destination Port |
-+------+---------------------+------------------+
-|  1   |       Variable      |         2        |
-+------+---------------------+------------------+
+    AEAD_decrypt(key, nonce, ciphertext, tag) => message
 
-TCP request (after encryption, *ciphertext*)
-+--------+--------------+------------------+--------------+---------------+
-| NONCE  |  *HeaderLen* |   HeaderLen_TAG  |   *Header*   |  Header_TAG   |
-+--------+--------------+------------------+--------------+---------------+
-| Fixed  |       2      |       Fixed      |   Variable   |     Fixed     |
-+--------+--------------+------------------+--------------+---------------+
+If any of the input is tampered with, decryption will fail.
 
-Header is (Atyp + Dst.addr + Dst.port).
-HeaderLen is length of (Atyp + Dst.addr + Dst.port).
-HeaderLen should be smaller than 0x3FFF.
-```
 
-Part 2: Then the subsequent stream is divided into chunks.
 
-```
-TCP Chunk (before encryption)
-+----------+
-|  DATA    |
-+----------+
-| Variable |
-+----------+
+The way Shadowsocks using AEAD ciphers is specified in [SIP004] and amended in [SIP007]. [SIP004] was proposed by [@Mygod] with design inspirations from [@breakwa11] and [@Noisyfox]. [SIP007] was proposed by [@riobard] with input from [@madeye], [@Mygod], [@wongsyrone], and many others.
 
-TCP Chunk (after encryption, *ciphertext*)
-+--------------+---------------+--------------+------------+
-|  *DataLen*   |  DataLen_TAG  |    *Data*    |  Data_TAG  |
-+--------------+---------------+--------------+------------+
-|      2       |     Fixed     |   Variable   |   Fixed    |
-+--------------+---------------+--------------+------------+
 
-DataLen is a 16-bit big-endian integer indicating the length of Data.
-DataLen should be smaller than 0x3FFF.
-```
 
-## UDP Protocol
+[AEAD]: https://en.wikipedia.org/wiki/Authenticated_encryption
+[SIP004]: https://github.com/shadowsocks/shadowsocks-org/issues/30
+[SIP007]: https://github.com/shadowsocks/shadowsocks-org/issues/42
+[@Mygod]: https://github.com/Mygod
+[@madeye]: https://github.com/madeye
+[@wongsyrone]: https://github.com/wongsyrone
+[@breakwa11]: https://github.com/breakwa11
+[@riobard]: https://github.com/riobard
+[@Noisyfox]: https://github.com/noisyfox
 
-Each UDP packet is encrypted and authenticated by AEAD.
+
+
+## Key Derivation
+
+[HKDF_SHA1]: https://tools.ietf.org/html/rfc5869
+
+[HKDF_SHA1] is a function that takes a secret key, a non-secret salt, an info string, and produces a subkey that is cryptographically strong even if the input secret key is weak.
+
+    HKDF_SHA1(key, salt, info) => subkey
+
+The info string binds the generated subkey to a specific application context. In our case, it must be the string "ss-subkey" without quotes. 
+
+We derive a per-session subkey from a pre-shared master key using HKDF_SHA1. Salt must be unique through the entire life of the pre-shared master key.
+
+
+
+
+
+## TCP
+
+An AEAD encrypted TCP stream starts with a randomly generated salt to derive the per-session subkey, followed by any number of encrypted chunks. Each chunk has the following structure:
 
 ```
-UDP (before encryption)
-+------+---------------------+------------------+----------+
-| ATYP | Destination Address | Destination Port |   Data   |
-+------+---------------------+------------------+----------+
-|  1   |       Variable      |         2        | Variable |
-+------+---------------------+------------------+----------+
-
-UDP (after encryption, *ciphertext*)
-+--------+-----------+-----------+
-| NONCE  |  *Data*   |  Data_TAG |
-+--------+-----------+-----------+
-| Fixed  | Variable  |   Fixed   |
-+--------+-----------+-----------+
-
-Data is (Atyp + Dst.addr + Dst.port + Data)
+[encrypted payload length][length tag][encrypted payload][payload tag]
 ```
 
+Payload length is a 2-byte big-endian unsigned integer capped at 0x3FFF. The higher two bits are reserved and must be set to zero. Payload is therefore limited to 16*1024 - 1 bytes. 
 
-## Session key (SIP007)
+The first AEAD encrypt/decrypt operation uses a counting nonce starting from 0. After each encrypt/decrypt operation, the nonce is incremented by one as if it were an unsigned little-endian integer. Note that each TCP chunk involves two AEAD encrypt/decrypt operation: one for the payload length, and one for the payload. Therefore each chunk increases the nonce twice.
 
-AEAD ciphers require a per-session subkey derived from the pre-shared master
-key using HKDF, and use the subkey to encrypt/decrypt. Essentially it means we
-are moving from (M+N)-bit (PSK, nonce) pair to (M+N)-bit (HKDF(PSK, salt),
-nonce) pair. Because HKDF is a PRF, the new construction significantly expands
-the amount of randomness (from N to at least M where M is much greater than N),
-thus correcting the previously mentioned design flaw.
 
-Assuming we already have a user-supplied pre-shared master key PSK. 
 
-Function HKDF_SHA1 is a HKDF constructed using SHA1 hash. Its signature is
+
+## UDP
+
+An AEAD encrypted UDP packet has the following structure
 
 ```
-    HKDF_SHA1(secret_key, salt, info)
+[salt][encrypted payload][tag]
 ```
 
-The "info" string argument allows us to bind the derived subkey to a specific application context. 
-
-For AEAD ciphers, the encryption scheme is:
-
-1. Pick a random R-bit salt (R = max(128, len(SK)))
-2. Derive subkey SK = HKDF_SHA1(PSK, salt, "ss-subkey")
-3. Send salt
-4. For each chunk, encrypt and authenticate payload using SK with a counting nonce (starting from 0 and increment by 1 after each use)
-5. Send encrypted chunk
-
-## Key in Base64-URL (SIP006)
-
-For AEAD, it's recommended to use a 32-byte random key. The key can be passed
-to shadowsocks in a Base64-URL encoded string.  If an invalid key provided, the
-shadowsocks server should show a warning and generate a random key for the
-user.
+The salt is used to derive the per-session subkey. Each UDP packet is encrypted/decrypted independently, using the derived subkey and a nonce with all zero bytes.
