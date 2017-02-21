@@ -19,8 +19,7 @@ The following stream ciphers provide reasonable confidentiality.
 
 
 
-
-The following stream ciphers have inherent weaknesses. **DO NOT USE**. Implementors are advised to remove them as soon as possible.
+The following stream ciphers have inherent weaknesses (see discussion at [#36]). **DO NOT USE**. Implementors are advised to remove them as soon as possible.
 
 <table>
   <tr><th>Name</th><th>Key Size</th><th>IV Length</th></tr>
@@ -32,5 +31,37 @@ The following stream ciphers have inherent weaknesses. **DO NOT USE**. Implement
 
 
 
+## Stream Encryption/Decryption
+
+
+Stream_encrypt is a function that takes a secret key, an initialization vector, a message, and produces a ciphertext with the same length as the message.
+
+    Stream_encrypt(key, IV, message) => ciphertext
+
+Stream_decrypt is a function that takes a secret key, an initializaiton vector, a ciphertext, and produces the original message
+
+    Stream_decrypt(key, IV, ciphertext) => message
+
+
+
+## TCP
+
+A stream cipher encrypted TCP stream starts with a randomly generated initializaiton vector, followed by encrypted payload data.
+
+    [iv][encrypted payload]
+
+
+
+## UDP
+
+A stream cipher encrypted UDP packet has the following structure
+
+    [iv][encrypted payload]
+
+ Each UDP packet is encrypted/decrypted independently with a randomly generated initialization vector.
+
+
+
 
 [Stream ciphers]: https://en.wikipedia.org/wiki/Stream_cipher
+[#36]: https://github.com/shadowsocks/shadowsocks-org/issues/36
