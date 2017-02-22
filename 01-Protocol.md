@@ -16,10 +16,9 @@ Addresses used in Shadowsocks follow the [SOCKS5 address format](https://tools.i
 
 The following address types are defined:
 
-* 0x01: host is a 4-byte IPv4 address.
-* 0x03: host is a variable length string, starting with a 1-byte length, followed by up 
-        to 255-byte domain name.
-* 0x04: host is a 16-byte IPv6 address.
+- '0x01': host is a 4-byte IPv4 address.
+- '0x03': host is a variable length string, starting with a 1-byte length, followed by up to 255-byte domain name.
+- '0x04': host is a 16-byte IPv6 address.
 
 The port number is a 2-byte big-endian unsigned integer.
 
