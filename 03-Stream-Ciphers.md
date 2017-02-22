@@ -1,5 +1,5 @@
 
-[Stream ciphers] provide only confidentiality. Data integrity and authenticity is not guaranteed. Users should use [AEAD ciphers](AEAD-Ciphers) whenever possible.
+[Stream ciphers] provide only confidentiality. Data integrity and authenticity is not guaranteed. Users should use [AEAD ciphers](02-AEAD-Ciphers) whenever possible.
 
 The following stream ciphers provide reasonable confidentiality.
 
