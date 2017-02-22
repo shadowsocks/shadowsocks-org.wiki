@@ -69,7 +69,7 @@ An AEAD encrypted UDP packet has the following structure
 [salt][encrypted payload][tag]
 ```
 
-The salt is used to derive the per-session subkey. Each UDP packet is encrypted/decrypted independently, using the derived subkey and a nonce with all zero bytes.
+The salt is used to derive the per-session subkey and must be generated randomly to ensure uniqueness. Each UDP packet is encrypted/decrypted independently, using the derived subkey and a nonce with all zero bytes.
 
 
 
