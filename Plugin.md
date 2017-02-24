@@ -1,6 +1,6 @@
 ## SIP003: A simplified plugin design for shadowsocks
 
-### 1. Architecture Overview
+### Architecture Overview
 
 The plugin of shadowsocks is very similar to the [Pluggable Transport](https://gitweb.torproject.org/torspec.git/tree/pt-spec.txt) plugins from Tor project. Dislike the SOCKS5 proxy design in PT, every SIP003 plugin works as a tunnel (or called local port forwarding). This design aims to avoid per-connection arguments in PT, leading to much easier implementation.
 
@@ -16,7 +16,7 @@ The plugin of shadowsocks is very similar to the [Pluggable Transport](https://g
      +------------+                    +---------------------------+
 ```
 
-### 2. Life cycle of a plugin
+### Life cycle of a plugin
 
 Very similar to PT, the plugin client/server is started as child process of shadowsocks client/server.
 
@@ -24,7 +24,7 @@ If any error happens, the child process of plugin should exit with a error code.
 
 When a shadowsocks client/server is stopped by user, the child process of plugin will also be terminated.
 
-### 3. Passing arguments to a plugin
+### Passing arguments to a plugin
 
 A plugin accepts arguments through environment variables.
 
@@ -32,25 +32,25 @@ a. Four **MUST-HAVE** environment variables are `SS_REMOTE_HOST`, `SS_REMOTE_POR
 
 b. One **OPTIONAL** environment variable is 'SS_PLUGIN_OPTIONS'. If a plugin requires additional arguments, like path to a config file, these arguments can be passed as extra options in a formatted string. An example is 'obfs=http;obfs-host=www.baidu.com', where semicolons, equal signs and backslashes **MUST** be escaped with a backslash.
 
-### 4. Compatibility with PT
+### Compatibility with PT
 
 For all the plugins from Tor projects, there are two possible ways to support them. 1) We can fork these plugins and modify them to support SIP003, e.g. [obfs4-tunnel](https://github.com/madeye/obfs4-tunnel). 2) Implement a adapter of PT as SIP003 plugin.
 
-### 5. Licenses of plugins
+### Licenses of plugins
 
 As all plugin services should run in a separate process, they can pick any license they like. There is no GPL restrictions for any plugin providers.
 
-#### 6. Restrictions
+#### Restrictions
 
 a. Plugin over plugin is NOT supported. Only one plugin can be enabled when a shadowsocks service is started. If you really need this feature, implement a plugin-over-plugin transport as a SIP003 plugin.
 b. Only TCP traffic is forwarded. For now, there is no plan to support UDP traffic forwarding.
 
-#### 7. Example projects
+#### Example projects
 
 * A SIP003 plugin for traffic obfuscating: [simple-obfs](https://github.com/shadowsocks/simple-obfs).
 * A shadowsocks implementation based on SIP003: [madeye/shadowsocks-libev](https://github.com/madeye/shadowsocks-libev).
 
-### 8. Command line example
+### Command line example
 
 On the server:
 ```bash
