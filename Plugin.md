@@ -48,7 +48,7 @@ b. Only TCP traffic is forwarded. For now, there is no plan to support UDP traff
 ### Example projects
 
 * A SIP003 plugin for traffic obfuscating: [simple-obfs](https://github.com/shadowsocks/simple-obfs).
-* A shadowsocks implementation based on SIP003: [madeye/shadowsocks-libev](https://github.com/madeye/shadowsocks-libev).
+* A shadowsocks implementation based on SIP003: [shadowsocks/shadowsocks-libev](https://github.com/shadowsocks/shadowsocks-libev).
 
 ### Command line example
 
