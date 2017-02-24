@@ -40,12 +40,12 @@ For all the plugins from Tor projects, there are two possible ways to support th
 
 As all plugin services should run in a separate process, they can pick any license they like. There is no GPL restrictions for any plugin providers.
 
-#### Restrictions
+### Restrictions
 
 a. Plugin over plugin is NOT supported. Only one plugin can be enabled when a shadowsocks service is started. If you really need this feature, implement a plugin-over-plugin transport as a SIP003 plugin.
 b. Only TCP traffic is forwarded. For now, there is no plan to support UDP traffic forwarding.
 
-#### Example projects
+### Example projects
 
 * A SIP003 plugin for traffic obfuscating: [simple-obfs](https://github.com/shadowsocks/simple-obfs).
 * A shadowsocks implementation based on SIP003: [madeye/shadowsocks-libev](https://github.com/madeye/shadowsocks-libev).
