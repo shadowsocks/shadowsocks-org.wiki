@@ -2,8 +2,7 @@
 
 <table>
   <tr><th>Name</th><th>Key Size</th><th>Salt Size</th><th>Nonce Size</th><th>Tag Size</th></tr>
-  <tr><td>xchacha20-ietf-poly1305</td><td>32</td><td>32</td><td>24</td><td>16</td></tr>
-  <tr><td>chacha20-ietf-poly1305</td><td>32</td><td>32</td><td>12</td><td>16</td></tr>
+  <tr><td>chacha20-poly1305</td><td>32</td><td>32</td><td>12</td><td>16</td></tr>
   <tr><td>aes-256-gcm</td><td>32</td><td>32</td><td>12</td><td>16</td></tr>
   <tr><td>aes-192-gcm</td><td>24</td><td>24</td><td>12</td><td>16</td></tr>
   <tr><td>aes-128-gcm</td><td>16</td><td>16</td><td>12</td><td>16</td></tr>
