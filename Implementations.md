@@ -1,4 +1,4 @@
-Official Shadowsocks implementations under active maintenance: 
+This page lists official Shadowsocks implementations under active maintenance.
 
 
 ## Servers
