@@ -25,7 +25,7 @@ Official Shadowsocks implementations under active maintenance:
 </thead>
 <tbody>
 <tr>
-<td>TCP Fast Open</td>
+<td><a href="https://en.wikipedia.org/wiki/TCP_Fast_Open">TCP Fast Open</a></td>
 <td>✓</td>
 <td>✓</td>
 <td>✗</td>
@@ -67,14 +67,14 @@ Official Shadowsocks implementations under active maintenance:
 <td>✓</td>
 </tr>
 <tr>
-<td>AEAD ciphers</td>
+<td><a href="AEAD-Ciphers">AEAD ciphers</a></td>
 <td>✓</td>
 <td>✓</td>
 <td>✗</td>
 <td>✓</td>
 </tr>
 <tr>
-<td>Plugin</td>
+<td><a href="Plugin">Plugin</a></td>
 <td>✗</td>
 <td>✓</td>
 <td>✗</td>
@@ -161,4 +161,3 @@ Official Shadowsocks implementations under active maintenance:
 [ssx-ng]: https://github.com/shadowsocks/ShadowsocksX-NG
 [ss-qt5]: https://github.com/shadowsocks/shadowsocks-qt5
 [ss-android]: https://github.com/shadowsocks/shadowsocks-android
-
