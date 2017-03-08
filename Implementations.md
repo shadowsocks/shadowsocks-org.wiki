@@ -12,17 +12,76 @@ Official Shadowsocks implementations under active maintenance:
 
 ### Feature comparison
 
-                  | [ss]      | [ss-libev]  |  [ss-go]  | [go-ss2]
------------------ | --------- | ----------- | ----------|------
-TCP Fast Open     |     ✓     |      ✓      |      ✗    | ✗
-Multiuser         |     ✓     |      ✓      |      ✓    | ✗
-Management API    |     ✓     |      ✓      |      ✗    | ✗
-Redirect mode     |     ✗     |      ✓      |      ✗    | ✓
-Tunnel mode       |     ✓     |      ✓      |      ✗    | ✓
-UDP Relay         |     ✓     |      ✓      |      ✓    | ✓
-AEAD ciphers      |    ✓      |      ✓      |      ✗    | ✓
-Plugin            |     ✗     |      ✓      |      ✗    | ✗
 
+<table>
+<thead>
+<tr>
+<th></th>
+<th><a href="https://github.com/shadowsocks/shadowsocks">ss</a></th>
+<th><a href="https://github.com/shadowsocks/shadowsocks-libev">ss-libev</a></th>
+<th><a href="https://github.com/shadowsocks/shadowsocks-go">ss-go</a></th>
+<th><a href="https://github.com/shadowsocks/go-shadowsocks2">go-ss2</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TCP Fast Open</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>Multiuser</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>Management API</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>Redirect mode</td>
+<td>✗</td>
+<td>✓</td>
+<td>✗</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Tunnel mode</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>UDP Relay</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>AEAD ciphers</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Plugin</td>
+<td>✗</td>
+<td>✓</td>
+<td>✗</td>
+<td>✗</td>
+</tr>
+</tbody>
+</table>
 
 ## Clients
 
@@ -36,14 +95,61 @@ Plugin            |     ✗     |      ✓      |      ✗    | ✗
 ### Feature comparison
 
 
-                   | [ss-win] | [ssx-ng] | [ss-qt5] | [ss-android]
------------------- | --------- | -------------- | ----- | ------- 
-System Proxy       |    ✓      |      ✓         |  ✗    |    ✓    
-CHNRoutes          |    ✓      |      ✓         |  ✗    |    ✓    
-PAC Configuration  |    ✓      |      ✓         |  ✗    |    ✗    
-Profile Switching  |    ✓      |      ✓         |  ✓    |    ✓    
-QR Code Scan       |    ✓      |      ✓         |  ✓    |    ✓    
-QR Code Generation |    ✓      |      ✓         |  ✓    |    ✓    
+<table>
+<thead>
+<tr>
+<th></th>
+<th><a href="https://github.com/shadowsocks/shadowsocks-csharp">ss-win</a></th>
+<th><a href="https://github.com/shadowsocks/ShadowsocksX-NG">ssx-ng</a></th>
+<th><a href="https://github.com/shadowsocks/shadowsocks-qt5">ss-qt5</a></th>
+<th><a href="https://github.com/shadowsocks/shadowsocks-android">ss-android</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System Proxy</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>CHNRoutes</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>PAC Configuration</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>Profile Switching</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>QR Code Scan</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>QR Code Generation</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
 
 
 
