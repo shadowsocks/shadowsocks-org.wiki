@@ -32,14 +32,14 @@ Official Shadowsocks implementations under active maintenance:
 <td>✗</td>
 </tr>
 <tr>
-<td>Multiuser</td>
+<td><a href="https://github.com/shadowsocks/shadowsocks/wiki/Configure-Multiple-Users">Multiuser</a></td>
 <td>✓</td>
 <td>✓</td>
 <td>✓</td>
 <td>✗</td>
 </tr>
 <tr>
-<td>Management API</td>
+<td><a href="https://github.com/shadowsocks/shadowsocks/wiki/Manage-Multiple-Users">Management API</a></td>
 <td>✓</td>
 <td>✓</td>
 <td>✗</td>
