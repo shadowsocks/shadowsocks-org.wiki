@@ -3,11 +3,11 @@
 The following AEAD ciphers are recommended. Compliant Shadowsocks implementations must support AEAD_CHACHA20_POLY1305. Implementations for devices with hardware AES acceleration should also implement AEAD_AES_128_GCM, AEAD_AES_192_GCM, and AEAD_AES_256_GCM.
 
 <table>
-  <tr><th>Name</th><th>Key Size</th><th>Salt Size</th><th>Nonce Size</th><th>Tag Size</th></tr>
-  <tr><td>AEAD_CHACHA20_POLY1305</td><td>32</td><td>32</td><td>12</td><td>16</td></tr>
-  <tr><td>AEAD_AES_256_GCM</td><td>32</td><td>32</td><td>12</td><td>16</td></tr>
-  <tr><td>AEAD_AES_192_GCM</td><td>24</td><td>24</td><td>12</td><td>16</td></tr>
-  <tr><td>AEAD_AES_128_GCM</td><td>16</td><td>16</td><td>12</td><td>16</td></tr>
+  <tr><th>Name</th><th>Alias</th><th>Key Size</th><th>Salt Size</th><th>Nonce Size</th><th>Tag Size</th></tr>
+  <tr><td>AEAD_CHACHA20_POLY1305</td><td>chacha20-ietf-poly1305<td>32</td><td>32</td><td>12</td><td>16</td></tr>
+  <tr><td>AEAD_AES_256_GCM</td><td>aes-256-gcm</td><td>32</td><td>32</td><td>12</td><td>16</td></tr>
+  <tr><td>AEAD_AES_192_GCM</td><td>aes-192-gcm</td><td>24</td><td>24</td><td>12</td><td>16</td></tr>
+  <tr><td>AEAD_AES_128_GCM</td><td>aes-128-gcm</td><td>16</td><td>16</td><td>12</td><td>16</td></tr>
 </table>
 
 Please refer to [IANA AEAD registry](https://www.iana.org/assignments/aead-parameters/aead-parameters.xhtml) for naming scheme and specification.
