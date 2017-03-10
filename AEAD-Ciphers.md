@@ -10,6 +10,8 @@ The following AEAD ciphers are recommended. Compliant Shadowsocks implementation
   <tr><td>AEAD_AES_128_GCM</td><td>16</td><td>16</td><td>12</td><td>16</td></tr>
 </table>
 
+Please refer to [IANA AEAD registry](https://www.iana.org/assignments/aead-parameters/aead-parameters.xhtml) for naming scheme and specification.
+
 
 
 The way Shadowsocks using AEAD ciphers is specified in [SIP004] and amended in [SIP007]. [SIP004] was proposed by [@Mygod] with design inspirations from [@wongsyrone], [@Noisyfox] and [@breakwa11]. [SIP007] was proposed by [@riobard] with input from [@madeye], [@Mygod], [@wongsyrone], and many others.
