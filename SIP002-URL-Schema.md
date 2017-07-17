@@ -16,14 +16,14 @@ Examples:
 
 FAQ:
 
-1. Why parse user info to Base64URL?
+1) Why parse user info to Base64URL?
 
 Q: To safely encode all the characters in the key string. Note that we never try to "encrypt" your key in the URI.
 
-2. Why not parse host name and port number into Base64URL?
+2) Why not parse host name and port number into Base64URL?
 
 Q: As mentioned above, we never try to "encrypt" anything in the URI. Additional parsing of host name and port number is not necessary.
 
-3. Why not every client supports SIP002 URI schema?
+3) Why not every client supports SIP002 URI schema?
 
 Q: Currently, SIP002 is still an optional feature except the client supports SIP003 plugin.
