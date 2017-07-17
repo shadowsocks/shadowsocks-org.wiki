@@ -1,4 +1,4 @@
-SIP002 purposed a new URI schema, following [RFC3986](https://www.ietf.org/rfc/rfc3986.txt):
+SIP002 purposed a new URI scheme, following [RFC3986](https://www.ietf.org/rfc/rfc3986.txt):
 
 ```
 SS-URI = "ss://" userinfo "@" hostname ":" port [ "/" ] [ "?" plugin ] [ "#" tag ]
