@@ -24,6 +24,6 @@ Q2: Why not parse host name and port number into Base64URL?
 
 A2: As mentioned above, we never try to "encrypt" anything in the URI. Additional parsing of host name and port number is not necessary.
 
-Q3: Why not every client supports SIP002 URI schema?
+Q3: Why not every client supports SIP002 URI scheme?
 
 A3: Currently, SIP002 is still an optional feature except the client supports SIP003 plugin.
