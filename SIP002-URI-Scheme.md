@@ -5,7 +5,7 @@ SS-URI = "ss://" userinfo "@" hostname ":" port [ "/" ] [ "?" plugin ] [ "#" tag
 userinfo = websafe-base64-encode-utf8(method  ":" password)
 ```
 
-The last `/` should be appended if plugin or tag is present. Example: `ss://YmYtY2ZiOnRlc3Q@192.168.100.1:8888/?plugin=url-encoded-plugin-argument-value&unsupported-arguments=should-be-ignored#Dummy+profile+name`. This kind of URIs can be parsed by standard libraries provided by most languages.
+The last `/` should be appended if plugin is present, but is optional if only tag is present. Example: `ss://YmYtY2ZiOnRlc3Q@192.168.100.1:8888/?plugin=url-encoded-plugin-argument-value&unsupported-arguments=should-be-ignored#Dummy+profile+name`. This kind of URIs can be parsed by standard libraries provided by most languages.
 
 For plugin argument, we use the similar format as `TOR_PT_SERVER_TRANSPORT_OPTIONS`, which have the format like `simple-obfs;obfs=http;obfs-host=www.baidu.com` where colons, semicolons, equal signs and backslashes MUST be escaped with a backslash.
 
