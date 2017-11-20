@@ -27,3 +27,7 @@ A2: As mentioned above, we never try to "encrypt" anything in the URI. Additiona
 Q3: Why not every client supports SIP002 URI scheme?
 
 A3: Currently, SIP002 is still an optional feature unless the client supports SIP003 plugin.
+
+Q4: Why the tags with space is truncated?
+
+A4: White space is not legal in URI. It should be escaped. For example, ss://...#shadowsocks server 1 (illegal URI) should be escaped into ss://...#shadowsocks%20server%201 (legal URI).
