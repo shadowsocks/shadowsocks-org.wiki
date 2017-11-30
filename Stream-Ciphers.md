@@ -33,7 +33,6 @@ The following stream ciphers have inherent weaknesses (see discussion at [#36]).
 
 ## Stream Encryption/Decryption
 
-
 Stream_encrypt is a function that takes a secret key, an initialization vector, a message, and produces a ciphertext with the same length as the message.
 
     Stream_encrypt(key, IV, message) => ciphertext
@@ -42,7 +41,7 @@ Stream_decrypt is a function that takes a secret key, an initializaiton vector, 
 
     Stream_decrypt(key, IV, ciphertext) => message
 
-
+The key can be input directly from user or generated from a password. The key derivation is following `EVP_BytesToKey(3)` in OpenSSL. The detailed spec can be found here: https://wiki.openssl.org/index.php/Manual:EVP_BytesToKey(3)
 
 ## TCP
 
