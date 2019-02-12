@@ -48,7 +48,7 @@ b. Only TCP traffic is forwarded. For now, there is no plan to support UDP traff
 ### Example projects
 
 * A SIP003 plugin for traffic obfuscating: [simple-obfs](https://github.com/shadowsocks/simple-obfs).
-* A shadowsocks implementation based on SIP003: [shadowsocks/shadowsocks-libev](https://github.com/shadowsocks/shadowsocks-libev).
+* A shadowsocks implementation supporting SIP003: [shadowsocks/shadowsocks-libev](https://github.com/shadowsocks/shadowsocks-libev).
 
 ### Command line example
 
@@ -61,3 +61,10 @@ On the client:
 ```bash
 ss-local -c config.json --plugin obfs-local --plugin-opts "obfs=http;obfs-host=www.baidu.com"
 ```
+
+## Known good SIP003 plugins
+
+* GoQuiet: https://github.com/cbeuw/GoQuiet
+* Cloak: https://github.com/cbeuw/Cloak
+* Kcptun: https://github.com/shadowsocks/kcptun
+* V2ray-plugin: https://github.com/shadowsocks/v2ray-plugin
