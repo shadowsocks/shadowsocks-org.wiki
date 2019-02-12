@@ -62,7 +62,7 @@ On the client:
 ss-local -c config.json --plugin obfs-local --plugin-opts "obfs=http;obfs-host=www.baidu.com"
 ```
 
-## Known good SIP003 plugins
+### Known good SIP003 plugins
 
 * GoQuiet: https://github.com/cbeuw/GoQuiet
 * Cloak: https://github.com/cbeuw/Cloak
