@@ -6,7 +6,7 @@ This page lists official Shadowsocks implementations under active maintenance.
 - [shadowsocks][ss]: The original Python implementation.
 - [shadowsocks-libev][ss-libev]: Lightweight C implementation for embedded devices and low end boxes. Very small footprint (several megabytes) for thousands of connections.
 - [go-shadowsocks2][go-ss2]: Another Go implementation focusing on core features and code reusability.
-- [shadowsocks-rust][shadowsocks-rust]: A rust port of shadowsocks.
+- [shadowsocks-rust][ss-rust]: A rust port of shadowsocks.
 
 
 ### Feature comparison
@@ -19,7 +19,7 @@ This page lists official Shadowsocks implementations under active maintenance.
 <th><a href="https://github.com/shadowsocks/shadowsocks">ss</a></th>
 <th><a href="https://github.com/shadowsocks/shadowsocks-libev">ss-libev</a></th>
 <th><a href="https://github.com/shadowsocks/go-shadowsocks2">go-ss2</a></th>
-<th><a href="https://github.com/shadowsocks/shadowsocks-rust">shadowsocks-rust</a></th>
+<th><a href="https://github.com/shadowsocks/shadowsocks-rust">ss-rust</a></th>
 </tr>
 </thead>
 <tbody>
@@ -155,6 +155,7 @@ This page lists official Shadowsocks implementations under active maintenance.
 [ss]: https://github.com/shadowsocks/shadowsocks
 [ss-libev]: https://github.com/shadowsocks/shadowsocks-libev
 [go-ss2]: https://github.com/shadowsocks/go-shadowsocks2
+[ss-rust]: https://github.com/shadowsocks/shadowsocks-rust
 [ss-win]: https://github.com/shadowsocks/shadowsocks-csharp
 [ssx-ng]: https://github.com/shadowsocks/ShadowsocksX-NG
 [ss-qt5]: https://github.com/shadowsocks/shadowsocks-qt5
