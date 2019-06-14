@@ -6,7 +6,7 @@ This page lists official Shadowsocks implementations under active maintenance.
 - [shadowsocks][ss]: The original Python implementation.
 - [shadowsocks-libev][ss-libev]: Lightweight C implementation for embedded devices and low end boxes. Very small footprint (several megabytes) for thousands of connections.
 - [go-shadowsocks2][go-ss2]: Another Go implementation focusing on core features and code reusability.
-
+- [shadowsocks-rust][shadowsocks-rust]: A rust port of shadowsocks.
 
 
 ### Feature comparison
@@ -19,6 +19,7 @@ This page lists official Shadowsocks implementations under active maintenance.
 <th><a href="https://github.com/shadowsocks/shadowsocks">ss</a></th>
 <th><a href="https://github.com/shadowsocks/shadowsocks-libev">ss-libev</a></th>
 <th><a href="https://github.com/shadowsocks/go-shadowsocks2">go-ss2</a></th>
+<th><a href="https://github.com/shadowsocks/shadowsocks-rust">shadowsocks-rust</a></th>
 </tr>
 </thead>
 <tbody>
@@ -27,27 +28,32 @@ This page lists official Shadowsocks implementations under active maintenance.
 <td>✓</td>
 <td>✓</td>
 <td>✗</td>
+<td>✓</td>
 </tr>
 <tr>
 <td><a href="https://github.com/shadowsocks/shadowsocks/wiki/Configure-Multiple-Users">Multiuser</a></td>
 <td>✓</td>
 <td>✓</td>
 <td>✗</td>
+<td>✓</td>
 </tr>
 <tr>
 <td><a href="https://github.com/shadowsocks/shadowsocks/wiki/Manage-Multiple-Users">Management API</a></td>
 <td>✓</td>
 <td>✓</td>
 <td>✗</td>
+<td>✓</td>
 </tr>
 <tr>
 <td>Redirect mode</td>
 <td>✗</td>
 <td>✓</td>
 <td>✓</td>
+<td>✗</td>
 </tr>
 <tr>
 <td>Tunnel mode</td>
+<td>✓</td>
 <td>✓</td>
 <td>✓</td>
 <td>✓</td>
@@ -57,9 +63,11 @@ This page lists official Shadowsocks implementations under active maintenance.
 <td>✓</td>
 <td>✓</td>
 <td>✓</td>
+<td>✓</td>
 </tr>
 <tr>
 <td><a href="AEAD-Ciphers">AEAD ciphers</a></td>
+<td>✓</td>
 <td>✓</td>
 <td>✓</td>
 <td>✓</td>
@@ -69,6 +77,7 @@ This page lists official Shadowsocks implementations under active maintenance.
 <td>✗</td>
 <td>✓</td>
 <td>✗</td>
+<td>✓</td>
 </tr>
 </tbody>
 </table>
