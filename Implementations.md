@@ -5,7 +5,6 @@ This page lists official Shadowsocks implementations under active maintenance.
 
 - [shadowsocks][ss]: The original Python implementation.
 - [shadowsocks-libev][ss-libev]: Lightweight C implementation for embedded devices and low end boxes. Very small footprint (several megabytes) for thousands of connections.
-- [shadowsocks-go][ss-go]: Go implementation with multi-port, multi-password, user management and traffic statistics support for commercial deployments.
 - [go-shadowsocks2][go-ss2]: Another Go implementation focusing on core features and code reusability.
 
 
@@ -19,7 +18,6 @@ This page lists official Shadowsocks implementations under active maintenance.
 <th></th>
 <th><a href="https://github.com/shadowsocks/shadowsocks">ss</a></th>
 <th><a href="https://github.com/shadowsocks/shadowsocks-libev">ss-libev</a></th>
-<th><a href="https://github.com/shadowsocks/shadowsocks-go">ss-go</a></th>
 <th><a href="https://github.com/shadowsocks/go-shadowsocks2">go-ss2</a></th>
 </tr>
 </thead>
@@ -29,11 +27,9 @@ This page lists official Shadowsocks implementations under active maintenance.
 <td>✓</td>
 <td>✓</td>
 <td>✗</td>
-<td>✗</td>
 </tr>
 <tr>
 <td><a href="https://github.com/shadowsocks/shadowsocks/wiki/Configure-Multiple-Users">Multiuser</a></td>
-<td>✓</td>
 <td>✓</td>
 <td>✓</td>
 <td>✗</td>
@@ -43,25 +39,21 @@ This page lists official Shadowsocks implementations under active maintenance.
 <td>✓</td>
 <td>✓</td>
 <td>✗</td>
-<td>✗</td>
 </tr>
 <tr>
 <td>Redirect mode</td>
 <td>✗</td>
 <td>✓</td>
-<td>✗</td>
 <td>✓</td>
 </tr>
 <tr>
 <td>Tunnel mode</td>
 <td>✓</td>
 <td>✓</td>
-<td>✗</td>
 <td>✓</td>
 </tr>
 <tr>
 <td>UDP Relay</td>
-<td>✓</td>
 <td>✓</td>
 <td>✓</td>
 <td>✓</td>
@@ -70,14 +62,12 @@ This page lists official Shadowsocks implementations under active maintenance.
 <td><a href="AEAD-Ciphers">AEAD ciphers</a></td>
 <td>✓</td>
 <td>✓</td>
-<td>✗</td>
 <td>✓</td>
 </tr>
 <tr>
 <td><a href="Plugin">Plugin</a></td>
 <td>✗</td>
 <td>✓</td>
-<td>✗</td>
 <td>✗</td>
 </tr>
 </tbody>
@@ -155,7 +145,6 @@ This page lists official Shadowsocks implementations under active maintenance.
 
 [ss]: https://github.com/shadowsocks/shadowsocks
 [ss-libev]: https://github.com/shadowsocks/shadowsocks-libev
-[ss-go]: https://github.com/shadowsocks/shadowsocks-go
 [go-ss2]: https://github.com/shadowsocks/go-shadowsocks2
 [ss-win]: https://github.com/shadowsocks/shadowsocks-csharp
 [ssx-ng]: https://github.com/shadowsocks/ShadowsocksX-NG
