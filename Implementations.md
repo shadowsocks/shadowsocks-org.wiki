@@ -5,7 +5,7 @@ This page lists official Shadowsocks implementations under active maintenance.
 
 - [shadowsocks][ss]: The original Python implementation.
 - [shadowsocks-libev][ss-libev]: Lightweight C implementation for embedded devices and low end boxes. Very small footprint (several megabytes) for thousands of connections.
-- [go-shadowsocks2][go-ss2]: Another Go implementation focusing on core features and code reusability.
+- [go-shadowsocks2][go-ss2]: Go implementation focusing on core features and code reusability.
 - [shadowsocks-rust][ss-rust]: A rust port of shadowsocks.
 
 
