@@ -1,4 +1,4 @@
-***[Stream ciphers] are obsoleted and will be removed soon. New users must use [AEAD ciphers](AEAD-Ciphers).***
+***[Stream ciphers] are completely broken and will be removed soon. New users must use [AEAD ciphers](AEAD-Ciphers).***
 
 This historic document is for educational purposes only.
 
