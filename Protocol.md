@@ -31,6 +31,8 @@ ss-local initiates a TCP connection to ss-remote by sending an encrypted data st
 
 ss-remote receives the encrypted data stream, decrypts and parses the leading target address. It then establishes a new TCP connection to the target and forwards payload data to it. ss-remote receives reply from the target, encrypts and forwards it back to the ss-local, until ss-local disconnects.
 
+For better obfuscation purposes, both local and remote SHOULD send the handshake data along with some payload in the first packet.
+
 
 ### UDP
 
