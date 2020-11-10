@@ -35,20 +35,20 @@ An example of a standard SIP008 JSON document:
     ],
     // The above fields are mandatory.
     // Optional fields for data usage:
-    "bytesUsed": 274877906944,
-    "bytesRemaining": 824633720832
+    "bytes_used": 274877906944,
+    "bytes_remaining": 824633720832
     // You may add other custom fields in the root object.
 }
 ```
 
-- All fields listed above, unless specified otherwise, are mandatory. You may define and include your own custom fields, but they are not guaranteed to be supported by all clients.
+- All fields listed above, unless specified otherwise, are mandatory. You may define and include your own custom fields, but they are not guaranteed to be supported by all clients. Follow the naming convention of `snake_case` when naming your custom fields.
 - The root object must contain a `version` field and it's set to `1` for this version of the standard.
 - Each object within the `servers` array must represent a valid Shadowsocks server. Custom fields are allowed.
 - The `id` field is a randomly-generated UUID used as the server UUID. With the server UUID, clients can distinguish between different servers, so client-specific miscellaneous information of the servers can be preserved when updating from an online configuration source.
 - If a server does not use a plugin, the `plugin` and `plugin_opts` should be empty or excluded from the server object.
-- To report data usage metrics to the client, the service provider must use the optional `bytesUsed` and `bytesRemaining` fields. Custom fields must not be defined for the same purpose of the data usage optional fields. Clients without data usage support may ignore the data usage fields. Clients with data usage support must only use the data usage fields as the data source.
-- The `bytesUsed` field represents data used by the user in bytes.
-- The `bytesRemaining` field represents data remaining to be used by the user in bytes. If no data limit is in place, the field must be omitted. If a data limit is enforced, the `bytesUsed` field must also be included. In other words, this field must not be specified without the `bytesUsed` field.
+- To report data usage metrics to the client, the service provider must use the optional `bytes_used` and `bytes_remaining` fields. Custom fields must not be defined for the same purpose of the data usage optional fields. Clients without data usage support may ignore the data usage fields. Clients with data usage support must only use the data usage fields as the data source.
+- The `bytes_used` field represents data used by the user in bytes.
+- The `bytes_remaining` field represents data remaining to be used by the user in bytes. If no data limit is in place, the field must be omitted. If a data limit is enforced, the `bytes_used` field must also be included. In other words, this field must not be specified without the `bytes_used` field.
 
 ## Transport and Delivery
 
