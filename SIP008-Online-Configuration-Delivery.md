@@ -6,7 +6,7 @@ This specification defines a standard JSON document format for online configurat
 
 An example of a standard SIP008 JSON document:
 
-``` jsonc
+``` json
 {
     "version": 1,
     "servers": [
