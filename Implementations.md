@@ -49,7 +49,7 @@ This page lists official Shadowsocks implementations under active maintenance.
 <td>✗</td>
 <td>✓</td>
 <td>✓</td>
-<td>✗</td>
+<td>✓</td>
 </tr>
 <tr>
 <td>Tunnel mode</td>
