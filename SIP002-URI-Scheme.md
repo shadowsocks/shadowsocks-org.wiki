@@ -19,7 +19,7 @@ With user info encoded with Base64URL:
 * `ss://YWVzLTEyOC1nY206dGVzdA@192.168.100.1:8888#Example1`
 * `ss://cmM0LW1kNTpwYXNzd2Q@192.168.100.1:8888/?plugin=obfs-local%3Bobfs%3Dhttp#Example2`
 
-Plain user info encoded with Base64URL:
+Plain user info:
 
 * `ss://2022-blake3-aes-256-gcm:YctPZ6U7xPPcU%2Bgp3u%2B0tx%2FtRizJN9K8y%2BuKlW2qjlI%3D@192.168.100.1:8888#Example3`
 * `ss://2022-blake3-aes-256-gcm:YctPZ6U7xPPcU%2Bgp3u%2B0tx%2FtRizJN9K8y%2BuKlW2qjlI%3D@192.168.100.1:8888/?plugin=v2ray-plugin%3Bserver#Example3`
