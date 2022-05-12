@@ -3,7 +3,10 @@ SIP002 purposed a new URI scheme, following [RFC3986](https://www.ietf.org/rfc/r
 ```
 SS-URI = "ss://" userinfo "@" hostname ":" port [ "/" ] [ "?" plugin ] [ "#" tag ]
 userinfo = websafe-base64-encode-utf8(method  ":" password)
+           method ":" password
 ```
+
+Note that encoding `userinfo` with Base64URL is recommended but optional for Stream and AEAD ([SIP004](https://github.com/shadowsocks/shadowsocks-org/issues/30)). But for AEAD-2022 ([SIP022](https://github.com/shadowsocks/shadowsocks-org/issues/196)), `userinfo` MUST NOT be encoded with Base64URL. When `userinfo` is not encoded, `method` and `password` MUST be percent encoded.
 
 The last `/` should be appended if plugin is present, but is optional if only tag is present. Example: `ss://YmYtY2ZiOnRlc3Q@192.168.100.1:8888/?plugin=url-encoded-plugin-argument-value&unsupported-arguments=should-be-ignored#Dummy+profile+name`. This kind of URIs can be parsed by standard libraries provided by most languages.
 
@@ -11,8 +14,15 @@ For plugin argument, we use the similar format as `TOR_PT_SERVER_TRANSPORT_OPTIO
 
 Examples:
 
+With user info encoded with Base64URL:
+
 * `ss://YWVzLTEyOC1nY206dGVzdA@192.168.100.1:8888#Example1`
 * `ss://cmM0LW1kNTpwYXNzd2Q@192.168.100.1:8888/?plugin=obfs-local%3Bobfs%3Dhttp#Example2`
+
+Plain user info encoded with Base64URL:
+
+* `ss://2022-blake3-aes-256-gcm:YctPZ6U7xPPcU%2Bgp3u%2B0tx%2FtRizJN9K8y%2BuKlW2qjlI%3D@192.168.100.1:8888#Example3`
+* `ss://2022-blake3-aes-256-gcm:YctPZ6U7xPPcU%2Bgp3u%2B0tx%2FtRizJN9K8y%2BuKlW2qjlI%3D@192.168.100.1:8888/?plugin=v2ray-plugin%3Bserver#Example3`
 
 FAQ:
 
